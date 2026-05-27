@@ -1,0 +1,824 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #eae5d9;
+}
+
+.app {
+  display: flex;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+  width: 260px;
+  background: #ffffff;
+  min-height: 100vh;
+  padding: 24px 20px;
+  border-right: 1px solid #ddd8ce;
+  position: fixed;
+}
+
+.logo h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.logo p {
+  font-size: 11px;
+  color: #8a8478;
+}
+
+.nav {
+  margin: 32px 0;
+}
+
+.nav-item {
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a463e;
+  transition: all 0.2s;
+}
+
+.nav-item:hover {
+  background: #f0ede6;
+}
+
+.nav-item.active {
+  background: #2c3e2f;
+  color: white;
+}
+
+.user-side {
+  border-top: 1px solid #ddd8ce;
+  padding-top: 20px;
+  margin-top: 20px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  background: #d4c9a8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: 1px solid #ddd8ce;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+}
+
+/* ========== MAIN ========== */
+.main {
+  margin-left: 260px;
+  flex: 1;
+  padding: 20px 28px;
+}
+
+.top-bar {
+  background: white;
+  padding: 12px 24px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  border: 1px solid #ddd8ce;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.search input {
+  padding: 8px 16px;
+  border: 1px solid #ddd8ce;
+  border-radius: 30px;
+  width: 280px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-small {
+  width: 36px;
+  height: 36px;
+  background: #d4c9a8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.user-top span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ========== PAGES ========== */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* ========== DASHBOARD ========== */
+.welcome {
+  background: white;
+  padding: 24px 28px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  border: 1px solid #ddd8ce;
+}
+
+.welcome h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.welcome p {
+  font-size: 13px;
+  color: #8a8478;
+  margin-top: 6px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.stat-box {
+  background: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px solid #ddd8ce;
+}
+
+.stat-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c3e2f;
+}
+
+.stat-txt {
+  font-size: 13px;
+  color: #8a8478;
+  margin-top: 6px;
+}
+
+.section {
+  margin-bottom: 28px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.section-title h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.jadwal {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #ddd8ce;
+  overflow: hidden;
+}
+
+.jadwal-item {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0ede6;
+  gap: 20px;
+}
+
+.jadwal-item:last-child {
+  border-bottom: none;
+}
+
+.jam {
+  width: 100px;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.matkul {
+  flex: 1;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.dosen {
+  width: 180px;
+  font-size: 12px;
+  color: #8a8478;
+}
+
+.btn-masuk {
+  padding: 6px 20px;
+  background: #2c3e2f;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+}
+
+.pengumuman {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #ddd8ce;
+}
+
+.pengumuman-item {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0ede6;
+}
+
+.pengumuman-item:last-child {
+  border-bottom: none;
+}
+
+.judul {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.isi {
+  font-size: 12px;
+  color: #8a8478;
+  margin-top: 4px;
+}
+
+/* ========== KELAS VIRTUAL ========== */
+.kelas-wrap {
+  display: flex;
+  gap: 24px;
+}
+
+.video-box {
+  flex: 2;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #ddd8ce;
+  overflow: hidden;
+}
+
+.video-placeholder {
+  background: #1a1a1a;
+  color: white;
+  padding: 60px;
+  text-align: center;
+}
+
+.big-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.video-placeholder p {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.video-placeholder button {
+  padding: 8px 24px;
+  background: #2c3e2f;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.video-tools {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid #ddd8ce;
+}
+
+.video-tools button {
+  padding: 6px 18px;
+  background: #f0ede6;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+}
+
+.info-side {
+  flex: 1;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #ddd8ce;
+}
+
+.info-head {
+  padding: 16px 20px;
+  font-weight: 600;
+  border-bottom: 1px solid #ddd8ce;
+}
+
+.info-body {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0ede6;
+}
+
+.info-line {
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.info-label {
+  font-weight: 500;
+  width: 80px;
+  display: inline-block;
+  color: #8a8478;
+}
+
+.peserta-list {
+  padding: 16px 20px;
+}
+
+.peserta-head {
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.peserta-item {
+  font-size: 12px;
+  padding: 6px 0;
+  color: #4a463e;
+}
+
+/* ========== MATERI ========== */
+.materi-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.materi-item {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #ddd8ce;
+}
+
+.materi-title {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.materi-info {
+  font-size: 12px;
+  color: #8a8478;
+  margin-bottom: 8px;
+}
+
+.materi-desc {
+  font-size: 12px;
+  color: #4a463e;
+  margin-bottom: 16px;
+}
+
+.materi-item button {
+  padding: 6px 18px;
+  background: #f0ede6;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+}
+
+/* ========== TUGAS ========== */
+.tugas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tugas-item {
+  background: white;
+  padding: 20px 24px;
+  border-radius: 14px;
+  border: 1px solid #ddd8ce;
+}
+
+.tugas-title {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.tugas-desc {
+  font-size: 13px;
+  color: #4a463e;
+  margin-bottom: 6px;
+}
+
+.tugas-deadline {
+  font-size: 12px;
+  color: #8a8478;
+  margin-bottom: 10px;
+}
+
+.tugas-status {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.status-belum {
+  background: #f5e6d3;
+  color: #c47a2e;
+}
+
+.status-proses {
+  background: #e8e8e8;
+  color: #5a6e5a;
+}
+
+.status-selesai {
+  background: #dfe8df;
+  color: #2c6b2c;
+}
+
+.nilai {
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.tugas-item button {
+  padding: 6px 18px;
+  background: #2c3e2f;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+}
+
+/* ========== PRESENSI ========== */
+.presensi-wrap {
+  display: flex;
+  gap: 24px;
+}
+
+.qr-box {
+  flex: 1;
+  background: white;
+  padding: 32px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px solid #ddd8ce;
+}
+
+.qr {
+  width: 160px;
+  height: 160px;
+  background: #f0ede6;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  border-radius: 12px;
+}
+
+.qr-text {
+  font-size: 13px;
+  color: #8a8478;
+  margin-bottom: 20px;
+}
+
+.qr-box button {
+  padding: 8px 24px;
+  background: #2c3e2f;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+}
+
+.riwayat-box {
+  flex: 1;
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #ddd8ce;
+}
+
+.riwayat-box h3 {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.riwayat-list {
+  margin-bottom: 16px;
+}
+
+.riwayat-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0ede6;
+  font-size: 13px;
+}
+
+.hadir {
+  color: #2c6b2c;
+  font-weight: 500;
+}
+
+.alpha {
+  color: #c47a2e;
+}
+
+.persen {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f0ede6;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ========== DISKUSI ========== */
+.diskusi-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.diskusi-head button {
+  padding: 8px 20px;
+  background: #2c3e2f;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+}
+
+.topik-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.topik-item {
+  background: white;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 1px solid #ddd8ce;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topik-judul {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.topik-desk {
+  font-size: 12px;
+  color: #4a463e;
+  margin-bottom: 6px;
+}
+
+.topik-meta {
+  font-size: 11px;
+  color: #8a8478;
+}
+
+.btn-lihat {
+  padding: 6px 18px;
+  background: #f0ede6;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+}
+
+/* ========== AI ASSISTANT ========== */
+.ai-wrap {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #ddd8ce;
+  padding: 24px;
+}
+
+.ai-feature {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  background: #fefdf9;
+  padding: 24px 20px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px solid #f0ede6;
+}
+
+.feature-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.feature-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.feature-desc {
+  font-size: 12px;
+  color: #8a8478;
+  margin-bottom: 16px;
+}
+
+.feature-card button {
+  padding: 6px 18px;
+  background: #2c3e2f;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+}
+
+/* ========== PROFIL ========== */
+.profil-wrap {
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid #ddd8ce;
+  display: flex;
+  gap: 36px;
+}
+
+.big-avatar {
+  width: 120px;
+  height: 120px;
+  background: #d4c9a8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: 600;
+}
+
+.profil-form {
+  flex: 1;
+}
+
+.form-line {
+  margin-bottom: 18px;
+}
+
+.form-line label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #4a463e;
+}
+
+.form-line input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ddd8ce;
+  border-radius: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+}
+
+.profil-form button {
+  padding: 8px 24px;
+  background: #2c3e2f;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .sidebar {
+    left: -260px;
+    transition: 0.3s;
+    z-index: 1000;
+  }
+  .sidebar.open {
+    left: 0;
+  }
+  .main {
+    margin-left: 0;
+  }
+  .menu-icon {
+    display: block;
+  }
+  .kelas-wrap {
+    flex-direction: column;
+  }
+  .presensi-wrap {
+    flex-direction: column;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .jadwal-item {
+    flex-wrap: wrap;
+  }
+  .topik-item {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .profil-wrap {
+    flex-direction: column;
+    align-items: center;
+  }
+}

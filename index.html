@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Classroom - Kelompok 7</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <div class="sidebar" id="sidebar">
+        <div class="logo">
+          <h2>Smart Classroom</h2>
+          <p>Kelompok 7</p>
+        </div>
+        <div class="nav">
+          <div class="nav-item active" data-page="dashboard">Beranda</div>
+          <div class="nav-item" data-page="kelas">Kelas Virtual</div>
+          <div class="nav-item" data-page="materi">Materi</div>
+          <div class="nav-item" data-page="tugas">Tugas</div>
+          <div class="nav-item" data-page="presensi">Presensi</div>
+          <div class="nav-item" data-page="diskusi">Diskusi</div>
+          <div class="nav-item" data-page="ai">AI Assistant</div>
+          <div class="nav-item" data-page="profil">Profil</div>
+        </div>
+        <div class="user-side">
+          <div class="avatar" id="sideAvatar">U</div>
+          <div class="user-name" id="sideName">User</div>
+          <button class="logout-btn" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+
+      <!-- MAIN -->
+      <div class="main">
+        <!-- TOP BAR -->
+        <div class="top-bar">
+          <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+          <div class="search">
+            <input type="text" placeholder="Cari materi, tugas..." />
+          </div>
+          <div class="top-right">
+            <div class="user-top">
+              <div class="avatar-small" id="topAvatar">U</div>
+              <span id="topName">User</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DASHBOARD / BERANDA -->
+        <div id="dashboard" class="page active">
+          <div class="welcome">
+            <h1>Halo, <span id="welcomeName">User</span></h1>
+            <p>Selamat datang di Smart Classroom</p>
+          </div>
+
+          <div class="stats">
+            <div class="stat-box">
+              <div class="stat-num" id="statKehadiran">85%</div>
+              <div class="stat-txt">Kehadiran</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="statTugas">3/5</div>
+              <div class="stat-txt">Tugas Selesai</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">92%</div>
+              <div class="stat-txt">Aktivitas</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">
+              <h3>Jadwal Hari Ini</h3>
+            </div>
+            <div class="jadwal">
+              <div class="jadwal-item">
+                <div class="jam">08:00 - 09:40</div>
+                <div class="matkul">Interaksi Manusia dan Komputer</div>
+                <div class="dosen">Nur Aynun Siregar</div>
+                <button class="btn-masuk">Masuk Kelas</button>
+              </div>
+              <div class="jadwal-item">
+                <div class="jam">10:00 - 11:40</div>
+                <div class="matkul">Pemrograman Web</div>
+                <div class="dosen">Ahmad Fauzi</div>
+                <button class="btn-masuk">Masuk Kelas</button>
+              </div>
+              <div class="jadwal-item">
+                <div class="jam">13:00 - 14:40</div>
+                <div class="matkul">Basis Data</div>
+                <div class="dosen">Rina Sari</div>
+                <button class="btn-masuk">Masuk Kelas</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">
+              <h3>Pengumuman</h3>
+            </div>
+            <div class="pengumuman">
+              <div class="pengumuman-item">
+                <div class="judul">Deadline Tugas Figma</div>
+                <div class="isi">Tugas dikumpulkan paling lambat 30 Mei 2026</div>
+              </div>
+              <div class="pengumuman-item">
+                <div class="judul">Jadwal UTS</div>
+                <div class="isi">UTS akan dilaksanakan minggu depan</div>
+              </div>
+              <div class="pengumuman-item">
+                <div class="judul">Info Kelas</div>
+                <div class="isi">Pertemuan minggu ini membahas Bab 3 Evaluasi Usability</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KELAS VIRTUAL (tanpa percakapan) -->
+        <div id="kelas" class="page">
+          <h2>Kelas Virtual</h2>
+          <div class="kelas-wrap">
+            <div class="video-box">
+              <div class="video-placeholder">
+                <div class="big-icon">🎥</div>
+                <p>Kelas akan dimulai sesuai jadwal</p>
+                <button>Mulai Kelas</button>
+              </div>
+              <div class="video-tools">
+                <button>Mic</button>
+                <button>Camera</button>
+                <button>Share Screen</button>
+                <button>Record</button>
+              </div>
+            </div>
+            <div class="info-side">
+              <div class="info-head">Informasi Kelas</div>
+              <div class="info-body">
+                <div class="info-line">
+                  <span class="info-label">Mata Kuliah:</span>
+                  <span>Interaksi Manusia dan Komputer</span>
+                </div>
+                <div class="info-line">
+                  <span class="info-label">Dosen:</span>
+                  <span>Nur Aynun Siregar, S.Kom., M.Kom</span>
+                </div>
+                <div class="info-line">
+                  <span class="info-label">Waktu:</span>
+                  <span>Rabu, 08:00 - 09:40</span>
+                </div>
+                <div class="info-line">
+                  <span class="info-label">Ruangan:</span>
+                  <span>Virtual Room A</span>
+                </div>
+                <div class="info-line">
+                  <span class="info-label">Materi:</span>
+                  <span>Bab 3 - Evaluasi Usability</span>
+                </div>
+              </div>
+              <div class="peserta-list">
+                <div class="peserta-head">Daftar Peserta (15)</div>
+                <div class="peserta-item">Dosen - Nur Aynun</div>
+                <div class="peserta-item">Afrah</div>
+                <div class="peserta-item">Julita</div>
+                <div class="peserta-item">Salmi</div>
+                <div class="peserta-item">Mutiara</div>
+                <div class="peserta-item">Salsabila</div>
+                <div class="peserta-item">+ 9 lainnya</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MATERI -->
+        <div id="materi" class="page">
+          <h2>Materi Pelajaran</h2>
+          <div class="materi-list">
+            <div class="materi-item">
+              <div class="materi-title">Bab 1 - Pengertian HCI</div>
+              <div class="materi-info">Nur Aynun | Upload: 20 Mei 2026</div>
+              <div class="materi-desc">Materi dasar tentang Interaksi Manusia dan Komputer</div>
+              <button>Download Materi</button>
+            </div>
+            <div class="materi-item">
+              <div class="materi-title">Bab 2 - Desain Antarmuka</div>
+              <div class="materi-info">Nur Aynun | Upload: 22 Mei 2026</div>
+              <div class="materi-desc">Prinsip-prinsip desain antarmuka yang baik</div>
+              <button>Download Materi</button>
+            </div>
+            <div class="materi-item">
+              <div class="materi-title">Bab 3 - Evaluasi Usability</div>
+              <div class="materi-info">Nur Aynun | Upload: 25 Mei 2026</div>
+              <div class="materi-desc">Metode pengujian dan evaluasi aplikasi</div>
+              <button>Download Materi</button>
+            </div>
+            <div class="materi-item">
+              <div class="materi-title">Bab 4 - Ubiquitous Computing</div>
+              <div class="materi-info">Nur Aynun | Upload: 27 Mei 2026</div>
+              <div class="materi-desc">Konsep komputasi di mana saja, kapan saja</div>
+              <button>Download Materi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TUGAS -->
+        <div id="tugas" class="page">
+          <h2>Daftar Tugas</h2>
+          <div class="tugas-list">
+            <div class="tugas-item">
+              <div class="tugas-title">Tugas 1 - Resume HCI</div>
+              <div class="tugas-desc">Buat resume tentang materi HCI minimal 2 halaman</div>
+              <div class="tugas-deadline">Deadline: 30 Mei 2026</div>
+              <div class="tugas-status status-belum">Belum Dikumpulkan</div>
+              <button>Upload Tugas</button>
+            </div>
+            <div class="tugas-item">
+              <div class="tugas-title">Tugas 2 - Desain Figma</div>
+              <div class="tugas-desc">Buat desain tampilan Smart Classroom di Figma</div>
+              <div class="tugas-deadline">Deadline: 5 Juni 2026</div>
+              <div class="tugas-status status-proses">Dalam Proses</div>
+              <button>Upload Tugas</button>
+            </div>
+            <div class="tugas-item">
+              <div class="tugas-title">Tugas Kelompok - Presentasi</div>
+              <div class="tugas-desc">Presentasikan hasil desain kelompok di depan kelas</div>
+              <div class="tugas-deadline">Deadline: 10 Juni 2026</div>
+              <div class="tugas-status status-selesai">Selesai</div>
+              <div class="nilai">Nilai: 85 (A-)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRESENSI -->
+        <div id="presensi" class="page">
+          <h2>Presensi Kelas</h2>
+          <div class="presensi-wrap">
+            <div class="qr-box">
+              <div class="qr">📱 QR CODE</div>
+              <div class="qr-text">Scan QR code untuk melakukan presensi</div>
+              <button onclick="absen()">Absen Sekarang</button>
+            </div>
+            <div class="riwayat-box">
+              <h3>Riwayat Presensi</h3>
+              <div class="riwayat-list">
+                <div class="riwayat-item">
+                  <span>24 Mei 2026 - IMK</span>
+                  <span class="hadir">Hadir</span>
+                </div>
+                <div class="riwayat-item">
+                  <span>22 Mei 2026 - IMK</span>
+                  <span class="hadir">Hadir</span>
+                </div>
+                <div class="riwayat-item">
+                  <span>20 Mei 2026 - IMK</span>
+                  <span class="hadir">Hadir</span>
+                </div>
+                <div class="riwayat-item">
+                  <span>17 Mei 2026 - IMK</span>
+                  <span class="alpha">Alpha</span>
+                </div>
+                <div class="riwayat-item">
+                  <span>15 Mei 2026 - IMK</span>
+                  <span class="hadir">Hadir</span>
+                </div>
+              </div>
+              <div class="persen">Persentase Kehadiran: 85% (12 dari 14 pertemuan)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DISKUSI (tanpa percakapan, hanya daftar topik) -->
+        <div id="diskusi" class="page">
+          <div class="diskusi-head">
+            <h2>Forum Diskusi</h2>
+            <button>+ Buat Topik Baru</button>
+          </div>
+          <div class="topik-list">
+            <div class="topik-item">
+              <div class="topik-info">
+                <div class="topik-judul">Diskusi Tugas Figma</div>
+                <div class="topik-desk">Diskusi tentang pengerjaan tugas desain Figma kelompok</div>
+                <div class="topik-meta">Dibuat oleh: Dosen | 3 komentar | 2 hari lalu</div>
+              </div>
+              <button class="btn-lihat">Lihat Diskusi</button>
+            </div>
+            <div class="topik-item">
+              <div class="topik-info">
+                <div class="topik-judul">Tanya Jawab Materi HCI</div>
+                <div class="topik-desk">Tempat bertanya seputar materi Interaksi Manusia dan Komputer</div>
+                <div class="topik-meta">Dibuat oleh: Afrah | 5 komentar | 3 hari lalu</div>
+              </div>
+              <button class="btn-lihat">Lihat Diskusi</button>
+            </div>
+            <div class="topik-item">
+              <div class="topik-info">
+                <div class="topik-judul">Info Ujian Tengah Semester</div>
+                <div class="topik-desk">Pengumuman dan diskusi persiapan UTS</div>
+                <div class="topik-meta">Dibuat oleh: Dosen | 2 komentar | 5 hari lalu</div>
+              </div>
+              <button class="btn-lihat">Lihat Diskusi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI ASSISTANT (tanpa percakapan, hanya fitur) -->
+        <div id="ai" class="page">
+          <h2>AI Assistant</h2>
+          <div class="ai-wrap">
+            <div class="ai-feature">
+              <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <div class="feature-title">Ringkasan Materi</div>
+                <div class="feature-desc">Dapatkan ringkasan materi HCI dengan cepat</div>
+                <button onclick="showAlert('Ringkasan materi akan ditampilkan')">Coba</button>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <div class="feature-title">Tips Desain</div>
+                <div class="feature-desc">Konsultasi desain antarmuka yang baik</div>
+                <button onclick="showAlert('Tips desain akan ditampilkan')">Coba</button>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <div class="feature-title">Jadwal & Tugas</div>
+                <div class="feature-desc">Lihat jadwal tugas terdekat</div>
+                <button onclick="showAlert('Tugas terdekat: Resume HCI deadline 30 Mei 2026')">Coba</button>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <div class="feature-title">Rekomendasi Belajar</div>
+                <div class="feature-desc">Dapatkan saran belajar yang sesuai</div>
+                <button onclick="showAlert('Fokus pada materi Bab 3 untuk persiapan UTS')">Coba</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROFIL -->
+        <div id="profil" class="page">
+          <h2>Profil Saya</h2>
+          <div class="profil-wrap">
+            <div class="profil-avatar">
+              <div class="big-avatar" id="profilAvatar">U</div>
+            </div>
+            <div class="profil-form">
+              <div class="form-line">
+                <label>Nama Lengkap</label>
+                <input type="text" id="profileName" value="User" />
+              </div>
+              <div class="form-line">
+                <label>NIM</label>
+                <input type="text" value="2205120XXXX" readonly />
+              </div>
+              <div class="form-line">
+                <label>Email</label>
+                <input type="email" id="profileEmail" value="user@student.ac.id" />
+              </div>
+              <div class="form-line">
+                <label>Kelas</label>
+                <input type="text" value="IMK - Kelompok 7" readonly />
+              </div>
+              <div class="form-line">
+                <label>Program Studi</label>
+                <input type="text" value="Sistem Informasi" readonly />
+              </div>
+              <button onclick="saveProfile()">Simpan Perubahan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
